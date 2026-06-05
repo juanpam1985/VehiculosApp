@@ -1,0 +1,39 @@
+@model IEnumerable<VehiculosApp.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Vehículos";
+}
+
+<h1>Vehículos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-secondary">Crear nuevo vehículo</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Modelo)</th>
+            <th>@Html.DisplayNameFor(model => model.Anio)</th>
+            <th>@Html.DisplayNameFor(model => model.Precio)</th>
+            <th>@Html.DisplayNameFor(model => model.Marca)</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Modelo)</td>
+            <td>@Html.DisplayFor(modelItem => item.Anio)</td>
+            <td>@Html.DisplayFor(modelItem => item.Precio)</td>
+            <td>@Html.DisplayFor(modelItem => item.Marca!.Nombre)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.VehiculoId" class="btn btn-outline-secondary btn-sm">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.VehiculoId" class="btn btn-outline-secondary btn-sm">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.VehiculoId" class="btn btn-outline-secondary btn-sm">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

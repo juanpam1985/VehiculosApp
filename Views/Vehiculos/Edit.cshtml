@@ -1,0 +1,42 @@
+@model VehiculosApp.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Editar vehículo";
+}
+
+<h1>Editar vehículo</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-muted"></div>
+            <input type="hidden" asp-for="VehiculoId" />
+            <div class="mb-3">
+                <label asp-for="Modelo" class="form-label"></label>
+                <input asp-for="Modelo" class="form-control" />
+                <span asp-validation-for="Modelo" class="text-muted"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Anio" class="form-label"></label>
+                <input asp-for="Anio" class="form-control" />
+                <span asp-validation-for="Anio" class="text-muted"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Precio" class="form-label"></label>
+                <input asp-for="Precio" class="form-control" />
+                <span asp-validation-for="Precio" class="text-muted"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="MarcaId" class="form-label"></label>
+                <select asp-for="MarcaId" class="form-select" asp-items="ViewBag.MarcaId"></select>
+                <span asp-validation-for="MarcaId" class="text-muted"></span>
+            </div>
+            <input type="submit" value="Guardar" class="btn btn-outline-secondary" />
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

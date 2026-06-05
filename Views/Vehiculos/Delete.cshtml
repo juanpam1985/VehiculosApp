@@ -1,0 +1,26 @@
+@model VehiculosApp.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Eliminar vehículo";
+}
+
+<h1>Eliminar vehículo</h1>
+<h3>¿Está seguro de eliminar este registro?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Modelo)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Modelo)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Anio)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Anio)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Precio)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Precio)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Marca)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Marca!.Nombre)</dd>
+    </dl>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="VehiculoId" />
+        <input type="submit" value="Eliminar" class="btn btn-outline-secondary" />
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+    </form>
+</div>

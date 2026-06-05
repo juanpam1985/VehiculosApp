@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h1>Sistema de Vehículos</h1>
+<p>
+    
+</p>
+
+<p>
+    <a class="btn btn-outline-secondary" asp-controller="Marcas" asp-action="Index">Gestionar marcas</a>
+    <a class="btn btn-outline-secondary" asp-controller="Vehiculos" asp-action="Index">Gestionar vehículos</a>
+</p>
+
+<hr />
+
+<h3>Relación del sistema</h3>
+<p><strong>Marca 1 ─── * Vehículo</strong></p>
+<p>Una marca puede tener muchos vehículos, y cada vehículo pertenece a una sola marca.</p>

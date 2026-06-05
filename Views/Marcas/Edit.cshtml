@@ -1,0 +1,41 @@
+@model VehiculosApp.Models.Marca
+
+@{
+    ViewData["Title"] = "Editar marca";
+}
+
+<h1>Editar marca</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-muted"></div>
+            <input type="hidden" asp-for="MarcaId" />
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-muted"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="PaisOrigen" class="form-label"></label>
+                <input asp-for="PaisOrigen" class="form-control" />
+                <span asp-validation-for="PaisOrigen" class="text-muted"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="AnioFundacion" class="form-label"></label>
+                <input asp-for="AnioFundacion" class="form-control" />
+                <span asp-validation-for="AnioFundacion" class="text-muted"></span>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" asp-for="Estado" />
+                <label class="form-check-label" asp-for="Estado"></label>
+            </div>
+            <input type="submit" value="Guardar" class="btn btn-outline-secondary" />
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

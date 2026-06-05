@@ -1,0 +1,31 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: #ffffff;
+    color: #212529;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+.table th {
+    font-weight: 600;
+}
+
+.footer {
+    background-color: #ffffff;
+}
+
+.btn {
+    border-radius: 0;
+}

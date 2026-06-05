@@ -1,0 +1,41 @@
+@model IEnumerable<VehiculosApp.Models.Marca>
+
+@{
+    ViewData["Title"] = "Marcas";
+}
+
+<h1>Marcas</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-secondary">Crear nueva marca</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+            <th>@Html.DisplayNameFor(model => model.PaisOrigen)</th>
+            <th>@Html.DisplayNameFor(model => model.AnioFundacion)</th>
+            <th>@Html.DisplayNameFor(model => model.Estado)</th>
+            <th>Vehículos relacionados</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+            <td>@Html.DisplayFor(modelItem => item.PaisOrigen)</td>
+            <td>@Html.DisplayFor(modelItem => item.AnioFundacion)</td>
+            <td>@Html.DisplayFor(modelItem => item.Estado)</td>
+            <td>@(item.Vehiculos?.Count ?? 0)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.MarcaId" class="btn btn-outline-secondary btn-sm">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.MarcaId" class="btn btn-outline-secondary btn-sm">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.MarcaId" class="btn btn-outline-secondary btn-sm">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

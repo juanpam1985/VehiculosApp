@@ -1,0 +1,34 @@
+@model VehiculosApp.Models.Marca
+
+@{
+    ViewData["Title"] = "Eliminar marca";
+}
+
+<h1>Eliminar marca</h1>
+<h3>¿Está seguro de eliminar este registro?</h3>
+
+<div asp-validation-summary="ModelOnly" class="text-muted"></div>
+
+@if (Model.Vehiculos != null && Model.Vehiculos.Any())
+{
+    <p>Esta marca tiene vehículos relacionados. Primero elimine o cambie esos vehículos.</p>
+}
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Nombre)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PaisOrigen)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.PaisOrigen)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AnioFundacion)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.AnioFundacion)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Estado)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Estado)</dd>
+    </dl>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="MarcaId" />
+        <input type="submit" value="Eliminar" class="btn btn-outline-secondary" />
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+    </form>
+</div>
